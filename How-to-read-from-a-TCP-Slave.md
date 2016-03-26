@@ -24,7 +24,7 @@ There are two methods for reading data from a Modbus Slave;
 #### Read Input Registers
     master.readInputInputRegisters(<unit id>, <discrete ref>, <count>);
 
-#### Read Holding Register
+#### Read Holding Registers
     master.readMultipleRegisters(<unit id>, <discrete ref>, <count>);
 
 #### Disconnect
