@@ -3,7 +3,7 @@ There are two methods for reading data from a Modbus Slave;
 * Simple - use the Facade package methods to hide all the moving parts and only supports the major Function Codes
 * Less Simple - provide all the components as used by the Simple approach but will allow you greater control over the process, connection and the more exotic Function Codes
 
-### Simple
+## Simple
 #### Connect
     ModbusTCPMaster master;
     try {
@@ -14,6 +14,7 @@ There are two methods for reading data from a Modbus Slave;
         logger.error("Cannot connect to slave - %s", e.getMessage()));
     }
 
+## 
 #### Read Coil
     master.readCoils(<unit id>, <coil ref>, <count>);
 
@@ -31,3 +32,55 @@ There are two methods for reading data from a Modbus Slave;
         master.disconnect();
     }
 
+## Less Simple
+
+    ModbusTCPTransport transport = null;
+    ModbusTCPTransaction trans;
+    try {
+        // Create a socket to use
+        Socket socket = new Socket(LOCALHOST, PORT);
+        transport = new ModbusTCPTransport(socket);
+        ModbusRequest req = null;
+
+        // Prepare the request
+        switch (functionCode) {
+            case Modbus.READ_COILS:
+                req = new ReadCoilsRequest(register, count);
+                break;
+            case Modbus.READ_INPUT_DISCRETES:
+                req = new ReadInputDiscretesRequest(register, count);
+                break;
+            case Modbus.READ_INPUT_REGISTERS:
+                req = new ReadInputRegistersRequest(register, count);
+                break;
+            case Modbus.READ_HOLDING_REGISTERS:
+                req = new ReadMultipleRegistersRequest(register, count);
+                break;
+            default:
+                fail(String.format("Request type %d is not supported by the test harness", functionCode));
+        }
+        req.setUnitID(UNIT_ID);
+
+        // Prepare the transaction
+        trans = (ModbusTCPTransaction)transport.createTransaction();
+        trans.setRequest(req);
+        trans.setReconnecting(true);
+
+        // Execute the transaction
+        trans.execute();
+        return trans.getResponse();
+    }
+    catch (Exception e) {
+        logger.debug(e.getMessage());
+    }
+    finally {
+        if (transport != null) {
+            try {
+                transport.close();
+            }
+            catch (IOException e) {
+                logger.error(e.getMessage());
+            }
+        }
+    }
+    return null;
