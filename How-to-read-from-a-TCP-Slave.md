@@ -38,28 +38,28 @@ There are two methods for reading data from a Modbus Slave;
     ModbusTCPTransaction trans;
     try {
         // Create a socket to use
-        Socket socket = new Socket(LOCALHOST, PORT);
+        Socket socket = new Socket(<address>, <port>);
         transport = new ModbusTCPTransport(socket);
         ModbusRequest req = null;
 
         // Prepare the request
-        switch (functionCode) {
+        switch (<function code>) {
             case Modbus.READ_COILS:
-                req = new ReadCoilsRequest(register, count);
+                req = new ReadCoilsRequest(<register>, <count>);
                 break;
             case Modbus.READ_INPUT_DISCRETES:
-                req = new ReadInputDiscretesRequest(register, count);
+                req = new ReadInputDiscretesRequest(<register>, <count>);
                 break;
             case Modbus.READ_INPUT_REGISTERS:
-                req = new ReadInputRegistersRequest(register, count);
+                req = new ReadInputRegistersRequest(<register>, <count>);
                 break;
             case Modbus.READ_HOLDING_REGISTERS:
-                req = new ReadMultipleRegistersRequest(register, count);
+                req = new ReadMultipleRegistersRequest(<register>, <count>);
                 break;
             default:
-                fail(String.format("Request type %d is not supported by the test harness", functionCode));
+                throw new Exception(String.format("Request type %d is not supported by the test harness", <function code>));
         }
-        req.setUnitID(UNIT_ID);
+        req.setUnitID(<unit id>);
 
         // Prepare the transaction
         trans = (ModbusTCPTransaction)transport.createTransaction();
@@ -83,4 +83,3 @@ There are two methods for reading data from a Modbus Slave;
             }
         }
     }
-    return null;
