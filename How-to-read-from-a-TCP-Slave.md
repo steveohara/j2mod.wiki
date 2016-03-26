@@ -5,29 +5,29 @@ There are two methods for reading data from a Modbus Slave;
 
 ## Simple
 ### Connect
-ModbusTCPMaster master;
-try {
-    master = new ModbusTCPMaster(<address>, <port>, <timeout>);
-    master.connect();
-}
-catch (Exception e) {
-    logger.error("Cannot connect to slave - %s", e.getMessage()));
-}
+    ModbusTCPMaster master;
+    try {
+        master = new ModbusTCPMaster(<address>, <port>, <timeout>);
+        master.connect();
+    }
+    catch (Exception e) {
+        logger.error("Cannot connect to slave - %s", e.getMessage()));
+    }
 
 ### Read Coil
-master.readCoils(<unit id>, <coil ref>, <count>);
+    master.readCoils(<unit id>, <coil ref>, <count>);
 
 ### Read Discretes
-master.readInputDiscretes(<unit id>, <discrete ref>, <count>);
+    master.readInputDiscretes(<unit id>, <discrete ref>, <count>);
 
 ### Read Input Registers
-master.readInputInputRegisters(<unit id>, <discrete ref>, <count>);
+    master.readInputInputRegisters(<unit id>, <discrete ref>, <count>);
 
 ### Read Holding Register
-master.readMultipleRegisters(<unit id>, <discrete ref>, <count>);
+    master.readMultipleRegisters(<unit id>, <discrete ref>, <count>);
 
 ### Disconnect
-if (master != null) {
-    master.disconnect();
-}
+    if (master != null) {
+        master.disconnect();
+    }
 
