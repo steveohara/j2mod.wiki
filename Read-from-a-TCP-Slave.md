@@ -5,31 +5,30 @@ There are two methods for reading data from a Modbus Slave;
 
 ## Simple
 #### Connect
-`    ModbusTCPMaster master;`
-    `try {`
-        `// master = new ModbusTCPMaster(<address>);                  // Uses port 502 and a timeout of 3000ms`
-        `// master = new ModbusTCPMaster(<address>, <port>);          // Uses a timeout of 3000ms`
-        `master = new ModbusTCPMaster(<address>, <port>, <timeout>);`
-        `master.connect();`
-    `}`
-    `catch (Exception e) {`
-        `logger.error("Cannot connect to slave - %s", e.getMessage()));`
-    `}`
- 
+    ModbusTCPMaster master;
+    try {
+        // master = new ModbusTCPMaster(<address>);  // Uses port 502 and a timeout of 3000ms
+        // master = new ModbusTCPMaster(<address>, <port>); // Uses a timeout of 3000ms
+        master = new ModbusTCPMaster(<address>, <port>, <timeout>);
+        master.connect();
+    }
+    catch (Exception e) {
+        logger.error("Cannot connect to slave - %s", e.getMessage());
+    }
 #### Read Coil
     // master.readCoils(<coil ref>, <count>);           // Uses a UNIT ID of 1
     master.readCoils(<unit id>, <coil ref>, <count>);
 
 #### Read Discretes
-    // master.readInputDiscretes(<discrete ref>, <count>);          // Uses a UNIT ID of 1
+    // master.readInputDiscretes(<discrete ref>, <count>);  // Uses a UNIT ID of 1
     master.readInputDiscretes(<unit id>, <discrete ref>, <count>);
 
 #### Read Input Registers
-    // master.readInputInputRegisters(<discrete ref>, <count>);          // Uses a UNIT ID of 1
+    // master.readInputInputRegisters(<discrete ref>, <count>); // Uses a UNIT ID of 1
     master.readInputInputRegisters(<unit id>, <discrete ref>, <count>);
 
 #### Read Holding Registers
-    // master.readMultipleRegisters(<discrete ref>, <count>);            // Uses a UNIT ID of 1
+    // master.readMultipleRegisters(<discrete ref>, <count>);  // Uses a UNIT ID of 1
     master.readMultipleRegisters(<unit id>, <discrete ref>, <count>);
 
 #### Disconnect
