@@ -8,7 +8,7 @@ This approach takes advantage of the Facade package classes to encapsulate the d
 
 The usage pattern is;
 * Create a `ModbusTCPMaster` instance
-* Connect to the Slave via the `Connect` method
+* Connect to the Slave via the `connect` method
 * Call any or all of the `readXXXX` methods
 * Disconnect via the `disconnect()` method 
 
