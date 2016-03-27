@@ -5,16 +5,16 @@ There are two methods for reading data from a Modbus Slave;
 
 ## Simple
 #### Connect
-    ModbusTCPMaster master;
-    try {
-        // master = new ModbusTCPMaster(<address>);                  // Uses port 502 and a timeout of 3000ms
-        // master = new ModbusTCPMaster(<address>, <port>);          // Uses a timeout of 3000ms
-        master = new ModbusTCPMaster(<address>, <port>, <timeout>);
-        master.connect();
-    }
-    catch (Exception e) {
-        logger.error("Cannot connect to slave - %s", e.getMessage()));
-    }
+`    ModbusTCPMaster master;`
+    `try {`
+        `// master = new ModbusTCPMaster(<address>);                  // Uses port 502 and a timeout of 3000ms`
+        `// master = new ModbusTCPMaster(<address>, <port>);          // Uses a timeout of 3000ms`
+        `master = new ModbusTCPMaster(<address>, <port>, <timeout>);`
+        `master.connect();`
+    `}`
+    `catch (Exception e) {`
+        `logger.error("Cannot connect to slave - %s", e.getMessage()));`
+    `}`
  
 #### Read Coil
     // master.readCoils(<coil ref>, <count>);           // Uses a UNIT ID of 1
