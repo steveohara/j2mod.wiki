@@ -15,6 +15,12 @@ There are two methods for reading data from a Modbus Slave;
     catch (Exception e) {
         logger.error("Cannot connect to slave - %s", e.getMessage());
     }
+`<address>` Address of the slave - can be either an IP or hostname
+
+`<port>` The port number to connect to on the Slave (default is 502)
+
+`<timeout>` The socket timeout in milliseconds for receive (deafult 3000ms)
+
 #### Read Coil
     // master.readCoils(<coil ref>, <count>);           // Uses a UNIT ID of 1
     master.readCoils(<unit id>, <coil ref>, <count>);
