@@ -4,6 +4,14 @@ There are two methods for reading data from a Modbus Slave;
 * Less Simple - provide all the components as used by the Simple approach but gives you greater control over the process, connection and the more exotic Function Codes.
 
 ## Simple
+This approach takes advantage of the Facade package classes to encapsulate the down and dirty detail of creating a connection/request and a transaction for each request. It is method thread safe but calls to connect/disconnect cannot be interleaved.
+
+The usage pattern is;
+* Create a `ModbusTCPMaster` instance
+* Connect to the Slave via the `Connect` method
+* Call any or all of the `readXXXX` methods
+* Disconnect via the `disconnect()` method 
+
 #### Connect
     ModbusTCPMaster master;
     try {
