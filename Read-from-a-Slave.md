@@ -1,3 +1,5 @@
+The methods described in this page use the TCP master (`ModbusTCPMaster`) but they are exactly the same for UDP and Serial connections. Simple replace the `ModbusTCPMaster` with either `ModbusUDPMaster` or `ModbusSerialMaster` and supply the specific connection details in their respective constructors.
+
 There are two methods for reading data from a Modbus Slave;
 
 * Simple - use the Facade package methods to hide all the moving parts and only supports the major Function Codes
