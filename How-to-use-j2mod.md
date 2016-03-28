@@ -12,6 +12,6 @@ The RxTxComm library dependency has been removed and replaced with jSerialComm. 
 The v2.0 library also has a dependency on log4j.
 
 ### Compatibility with v1.06 and jamod
-For the most part, this should be a drop-in replacement for j2mod 1.06 and the same constructs will be evident of jamod with the obvious change in packaging.
+For the most part, this should be a drop-in replacement for j2mod 1.06, the same constructs will also be evident of jamod with the obvious change in packaging.
 
 However, one casualty is the Serial BIN transport. This is a proprietary protocol that I couldn't find used out in the wild so it is retired.
