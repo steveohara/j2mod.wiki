@@ -4,7 +4,7 @@ j2mod is available from Maven Central and can be installed using the following P
     <dependency>
         <groupId>com.ghgande</groupId>
         <artifactId>j2mod</artifactId>
-        <version>2.0-rc1</version>
+        <version>2.0-rc4</version>
     </dependency>
 
 The RxTxComm library dependency has been removed and replaced with jSerialComm. This means that there is no longer any separate native installation procedures or hokey command line mucking to be done. The jSerialComm library comes with a lot of native implementations packaged in the jar and will install the correct one for your platform on first usage.
