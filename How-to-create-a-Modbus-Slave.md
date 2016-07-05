@@ -8,7 +8,7 @@ So let's get the vocabulary sorted;
 * Process Image - a set of registers
 * Unit ID - a unique identity number (0-255) that allows a single Slave to support multiple devices
 
-## Creating a Slave
+### Creating a Slave
 
 The pattern is as follows;
 
@@ -19,35 +19,45 @@ The pattern is as follows;
 * Close the slave
 
 #### Create a single TCP Slave
+    // Create your register set
     ProcessImage image = makeMyProcessImage();
 
+    // Create a slave to listen on port 502 and create a pool of 5 listener threads
+    // This will create a new slave or return you the same slave already assigned to this port
     ModbusSlave slave = ModbusSlaveFactory.createTCPSlave(502, 5);
-    slave.addProcessImage(image);
-    slave.addProcessImage(image1);
+
+    // Add the register set to the slave for unit ID 1
+    // Each slave can have multiple process images but they must have a unique Unit ID within the slave
+    slave.addProcessImage(1, image);
+
+    // Start the slave listening on the port - this will throw an error if the socket is already in use
     slave.open();
     .....
+    // Close the slave - closes the socket and stops listening
     slave.close();
 
-#### Create a single TCP Slave and use the factory to close everything later
+#### Create a single TCP Slave and use the factory to close it later
     ProcessImage image = makeMyProcessImage();
 
     ModbusSlave slave = ModbusSlaveFactory.createTCPSlave(502, 5);
-    slave.addProcessImage(image);
-    slave.addProcessImage(image1);
+    slave.addProcessImage(1, image);
     slave.open();
     .....
-    ModbusSlaveFactory.close(); // Closes all slaves (means we don't have to carry around a reference to the slave)
+    // Closes all slaves (means we don't have to carry around a reference to the slave)
+    ModbusSlaveFactory.close(); 
 
 #### Create multiple Slaves
     ProcessImage image = makeMyProcessImage();
     ProcessImage image1 = makeMyProcessImageAgain();
 
     ModbusSlave slave502 = ModbusSlaveFactory.createTCPSlave(502, 5);
-    slave502.addProcessImage(image);
-    slave502.addProcessImage(image1);
+    slave502.addProcessImage(1, image);
+    slave502.addProcessImage(2, image1);
     slave502.open();
+
     ModbusSlave slave503 = ModbusSlaveFactory.createUDPSlave(503);
-    slave503.addProcessImage(image);
+    slave503.addProcessImage(1, image);
     slave503.open();
     .....
     ModbusSlaveFactory.close();
+
