@@ -23,7 +23,9 @@ It also makes it simpler to get the library 'out there' if it can be hosted on M
 * The threading system is naive and lacks proper shutdown mechanisms (relies on process death to clean up)
 
 ## Upgrading to v2.0
-The v2.0 library is completely compatible with v1.06.
+The v2.0 library is completely compatible with v1.06 up until v2.5.0.
+v2.5.1 has re-factored a number of interfaces and dropped the `ModbusCoupler` instance.
+No functionality has been removed, just refactored to make more sense and be performant.
 
 Just drop the new JAR file into your project either by including it in your local repo or by adding it to your pom as follows;
 
