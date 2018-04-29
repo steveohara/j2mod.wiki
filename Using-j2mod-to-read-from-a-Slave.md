@@ -1,18 +1,18 @@
-The methods described in this page use the TCP master (`ModbusTCPMaster`) but they are exactly the same for UDP and Serial connections. Simple replace the `ModbusTCPMaster` with either `ModbusUDPMaster` or `ModbusSerialMaster` and supply the specific connection details in their respective constructors.
+The methods described in this page use the TCP master (`ModbusTCPMaster`) but they are exactly the same for UDP and Serial connections. Replace the `ModbusTCPMaster` with either `ModbusUDPMaster` or `ModbusSerialMaster` and supply the specific connection details in their respective constructors.
 
 There are two methods for reading data from a Modbus Slave;
 
-* Simple - use the Facade package methods to hide all the moving parts and only supports the major Function Codes
+* Simple - use the Facade package methods to hide all the moving parts but only supports the major Function Codes
 * Less Simple - provide all the components as used by the Simple approach but gives you greater control over the process, connection and the more exotic Function Codes.
 
 ## Simple
-This approach takes advantage of the Facade package classes to encapsulate the down and dirty detail of creating a connection and a transaction for each request. It is method thread safe but calls to connect/disconnect cannot be interleaved.
+This approach takes advantage of the Facade package classes to encapsulate the down and dirty detail of creating a connection and transaction for each request. It is method thread safe but calls to connect/disconnect cannot be interleaved.
 
 The usage pattern is;
 * Create a `ModbusTCPMaster` instance
-* Connect to the Slave via the `connect` method
+* Connect to the Slave `connect`
 * Call any or all of the `readXXXX` methods
-* Disconnect via the `disconnect()` method 
+* Disconnect from the slave `disconnect()`
 
 #### Connect
     ModbusTCPMaster master;
