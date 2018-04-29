@@ -9,7 +9,7 @@ j2mod is available from Maven Central and can be installed using the following P
 
 The RxTxComm library dependency has been removed and replaced with jSerialComm. This means that there is no longer any separate native installation procedures or hokey command line mucking to be done. The jSerialComm library comes with a lot of native implementations packaged in the jar and will install the correct one for your platform on first usage.
 
-The v2.0 library also has a dependency on log4j.
+The v2.0 library also has a dependency on slf4j.
 
 ### Compatibility with v1.06 and jamod
 For the most part, this should be a drop-in replacement for j2mod 1.06, the same constructs will also be evident of jamod with the obvious change in packaging.
